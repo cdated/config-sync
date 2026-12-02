@@ -47,3 +47,13 @@ vim.keymap.set("n", "<leader>td", function()
   vim.diagnostic.config({ virtual_text = diagnostics_enabled })
   vim.notify("Diagnostics virtual text " .. (diagnostics_enabled and "ENABLED" or "DISABLED"))
 end, { noremap = true, silent = false, desc = "Toggle Diagnostics Virtual Text" })
+
+-- Dev log (see config/devlog.lua). <leader>l/<leader>L are Lazy's, so: j for journal.
+local devlog = require("config.devlog")
+vim.keymap.set("n", "<leader>jj", devlog.open, { desc = "Journal: open this month" })
+vim.keymap.set("n", "<leader>jn", devlog.new_entry, { desc = "Journal: new timestamped entry" })
+
+local wk_ok, wk = pcall(require, "which-key")
+if wk_ok then
+    wk.add({ { "<leader>j", group = "journal" } })
+end

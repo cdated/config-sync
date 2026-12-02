@@ -1,0 +1,16 @@
+# Journal entries are prose, not published docs. markdownlint-cli2 picks this
+# up for any file in this directory, so repo markdown keeps the strict rules.
+config:
+  # One sentence per line means long lines; that's the point.
+  MD013: false
+  # Entry text lives in the `### HH:MM -- ...` heading, so it ends in a period.
+  MD026: false
+  # Pasted links stay pasted.
+  MD034: false
+  # `<leader>jn` is not inline HTML.
+  MD033: false
+  # Trailing space on a just-opened empty entry (`-- `).
+  MD009: false
+  # Same timestamp on different days is not a duplicate.
+  MD024:
+    siblings_only: true

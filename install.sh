@@ -44,6 +44,15 @@ fi
 ln -s ${PWD}/nvim ~/.config/nvim
 echo ".nvim directory linked"
 
+# Dev log lint config only -- the journal entries themselves stay out of git,
+# so link the file and leave the directory alone.
+mkdir -p ~/devlog
+if [ -h ~/devlog/.markdownlint-cli2.yaml ] || [ -e ~/devlog/.markdownlint-cli2.yaml ]; then
+    rm ~/devlog/.markdownlint-cli2.yaml
+fi
+ln -s ${PWD}/devlog/.markdownlint-cli2.yaml ~/devlog/.markdownlint-cli2.yaml
+echo "devlog lint config linked"
+
 if [ -d ~/.i3 ]; then
     rm -rf ~/.i3
 fi
