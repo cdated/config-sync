@@ -43,6 +43,8 @@ return {
         -- error under `warnings_as_errors`.
         elp = {},
 
+        nginx_language_server = {},
+
         clangd = {
           cmd = {
             "clangd",
@@ -82,7 +84,7 @@ return {
     -- `mason-org`, and lazy.nvim resolves overrides by name either way.
     "mason.nvim",
     opts = function(_, opts)
-      vim.list_extend(opts.ensure_installed, { "shellcheck" })
+      vim.list_extend(opts.ensure_installed, { "shellcheck", "nginx-language-server" })
     end,
   },
 
