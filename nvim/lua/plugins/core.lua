@@ -89,8 +89,22 @@ return {
   },
 
   -----------------------------------------------------------------------------
-  -- Markdown preview, exposed on the network
+  -- Markdown
   -----------------------------------------------------------------------------
+  {
+    -- LazyVim's markdown extra ships `checkbox = { enabled = false }`, which
+    -- leaves `- [ ]` as literal text. Turn it back on for the icons.
+    --
+    -- Note that only the list form is a checkbox: a bare `[x]` is a markdown
+    -- shortcut link, and treesitter conceals link brackets at conceallevel 3
+    -- (which this plugin sets), so it renders as a lone `x`.
+    "MeanderingProgrammer/render-markdown.nvim",
+    opts = {
+      checkbox = { enabled = true },
+    },
+  },
+
+  -- Preview exposed on the network, for reading from other devices.
   {
     "iamcco/markdown-preview.nvim",
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
